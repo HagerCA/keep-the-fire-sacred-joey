@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="theme-color" content="#04121F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%278%27 fill=%27%2304121F%27/%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%2713%27 fill=%27none%27 stroke=%27%23C9A45C%27 stroke-width=%272%27/%3E%3Ccircle cx=%2720%27 cy=%277%27 r=%273%27 fill=%27%23E6C483%27/%3E%3C/svg%3E">
+<meta name="description" content="Keep the Fire Sacred, Joey's 90 days: a personal practice app after the teachings of Mantak Chia.">
+<title>Keep the Fire Sacred · Joey's 90 Days</title>
+<style>
+  @font-face{font-family:"Space Grotesk";src:url("./fonts/SpaceGrotesk-a57c9413.woff2") format("woff2");font-weight:300 700;font-display:swap}
+  @font-face{font-family:"DM Sans";src:url("./fonts/DMSans-f6298972.woff2") format("woff2");font-weight:100 1000;font-display:swap}
+  @font-face{font-family:"Instrument Serif";src:url("./fonts/InstrumentSerif-fa1a1a83.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+  :root{
+    /* ocean blue and brass. Every asset sits beside this page. */
+    --bg:#071A2B; --bg0:#04121F; --panel:#0B2438; --panel2:#103049; --line:#1D4262;
+    --ink:#EEE8DC; --soft:#C5D2DA; --dim:#8EA6B8;
+    --brass:#C9A45C; --brass-hi:#E6C483; --sea:#5FB3C9; --foam:#A9D8E0;
+    --display:"Space Grotesk","Segoe UI",sans-serif; --body:"DM Sans","Segoe UI",sans-serif; --serif:"Instrument Serif",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--bg0);-webkit-text-size-adjust:100%}
+  html,body{margin:0;color:var(--ink);font:17px/1.55 var(--body);letter-spacing:.01em}
+  body{background:radial-gradient(ellipse 130% 60% at 50% 0%,#145A7A 0%,#0B3550 30%,var(--bg) 64%,var(--bg0) 100%) fixed;min-height:100vh}
+  a{color:var(--brass-hi)}
+  button{font:inherit;color:inherit}
+  h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em;margin:0}
+  em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--brass-hi)}
+  .wrap{max-width:720px;margin:0 auto;padding:12px 16px 150px}
+
+  /* top */
+  .top{display:flex;align-items:center;gap:10px;padding:4px 0 10px}
+  .top svg{width:30px;height:30px;flex:none}
+  .wm{font:600 13px/1.2 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+  .wm b{color:var(--brass);font-weight:600}
+  .wm small{display:block;font:500 11px/1.3 var(--display);letter-spacing:.12em;color:var(--dim);margin-top:2px}
+
+  /* cards */
+  .card{background:linear-gradient(180deg,rgba(16,48,73,.78),rgba(11,36,56,.78));border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0}
+  .kicker{font:600 11.5px/1.3 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+  .muted{color:var(--dim)}
+  .soft{color:var(--soft)}
+
+  /* hero */
+  .hero{padding:14px 16px 12px}
+  .hero .day{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .hero .day h1{font-size:30px;line-height:1.1}
+  .hero .day h1 em{font-size:32px}
+  .hero .ph{font:500 14px/1.35 var(--display);color:var(--soft);margin-top:4px}
+  .pbar{height:6px;border-radius:6px;background:#0A2134;border:1px solid var(--line);overflow:hidden;margin:10px 0 6px;position:relative}
+  .pbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--sea),var(--brass));border-radius:6px}
+  .pticks{display:flex;justify-content:space-between;font:500 10.5px/1 var(--display);letter-spacing:.08em;color:var(--dim)}
+  .rel{font:500 13px/1.4 var(--display);color:var(--dim);margin-top:8px}
+  .rel b{color:var(--soft);font-weight:600}
+  .done-today{display:inline-block;margin-top:8px;font:600 12px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--bg0);background:var(--foam);border-radius:999px;padding:6px 10px}
+
+  /* mode chips */
+  .modes{display:flex;gap:6px;margin:10px 0 0}
+  .modes button{flex:1;background:#0A2134;border:1px solid var(--line);border-radius:999px;padding:9px 6px;font:600 12.5px/1 var(--display);letter-spacing:.04em;color:var(--soft);cursor:pointer}
+  .modes button.on{background:var(--brass);border-color:var(--brass);color:var(--bg0)}
+
+  /* sets */
+  .set h2{font-size:17px;display:flex;align-items:baseline;gap:8px}
+  .set h2 .mins{font:500 13px/1 var(--display);color:var(--dim);margin-left:auto}
+  .set h2 .tick{color:var(--foam)}
+  .steps{list-style:none;margin:8px 0 10px;padding:0}
+  .steps li{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid rgba(29,66,98,.6);font-size:15px;cursor:pointer}
+  .steps li:first-child{border-top:0}
+  .steps li .n{font:600 11px/1 var(--display);color:var(--dim);width:16px}
+  .steps li .m{margin-left:auto;font:500 12.5px/1 var(--display);color:var(--dim)}
+  .steps li.pend{cursor:default;color:var(--dim)}
+  .steps li .ok{color:var(--foam)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brass);color:var(--bg0);border:0;border-radius:999px;padding:12px 18px;font:600 14px/1 var(--display);letter-spacing:.06em;cursor:pointer;text-decoration:none}
+  .btn.full{width:100%}
+  .btn.ghost{background:transparent;color:var(--soft);border:1px solid var(--line)}
+  .btn.sea{background:var(--sea);color:var(--bg0)}
+  .btn.small{padding:9px 13px;font-size:12.5px}
+  .btn:disabled{opacity:.4;cursor:default}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+  .chip{background:#0A2134;border:1px solid var(--line);border-radius:999px;padding:7px 11px;font:500 13px/1.2 var(--display);color:var(--soft);cursor:pointer;text-align:left}
+  .chip.on{background:var(--sea);border-color:var(--sea);color:var(--bg0)}
+  .chip.sub{font-size:12px;padding:5px 9px}
+  .field{margin:12px 0 4px}
+  .field > label,.lab{display:block;font:600 11.5px/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+  input[type=text],input[type=number],input[type=date],input[type=datetime-local],textarea{width:100%;background:#0A2134;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px 12px;font:15px/1.3 var(--body)}
+  textarea{min-height:84px;resize:vertical}
+  input[type=range]{width:100%;accent-color:var(--brass)}
+  .slider{display:flex;align-items:center;gap:12px}
+  .slider output{font:600 22px/1 var(--display);color:var(--brass-hi);min-width:34px;text-align:right}
+  .floor3{display:flex;gap:8px}
+  .floor3 button{flex:1;background:#0A2134;border:1px solid var(--line);border-radius:12px;padding:10px 4px;font:600 12px/1.2 var(--display);color:var(--soft);cursor:pointer}
+  .floor3 button.on{background:var(--foam);color:var(--bg0);border-color:var(--foam)}
+  .note{font-size:14px;color:var(--soft);background:rgba(95,179,201,.08);border:1px solid rgba(95,179,201,.28);border-radius:12px;padding:10px 12px;margin:10px 0}
+  .stoprule{font-size:14px;color:var(--ink);background:rgba(201,164,92,.1);border:1px solid rgba(201,164,92,.4);border-radius:12px;padding:9px 12px;margin:10px 0}
+  .stoprule b{font:600 11px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--brass);display:block;margin-bottom:4px}
+  .verify{display:inline-block;font:600 11px/1.2 var(--display);letter-spacing:.08em;color:var(--bg0);background:var(--brass-hi);border-radius:6px;padding:3px 6px;margin-right:4px}
+  .soon{font:500 12.5px/1.3 var(--display);color:var(--dim);margin-top:6px}
+
+  /* path */
+  details.phase{border:1px solid var(--line);border-radius:16px;background:rgba(11,36,56,.7);margin:10px 0;padding:0 14px}
+  details.phase summary{cursor:pointer;padding:13px 0;list-style:none;font:600 16px/1.3 var(--display)}
+  details.phase summary::-webkit-details-marker{display:none}
+  details.phase summary span{display:block;font:500 13px/1.4 var(--body);color:var(--dim);margin-top:2px}
+  .stepbox{border-top:1px solid var(--line);padding:10px 0 12px}
+  .stepbox h3{font-size:15px}
+  .stepbox h3 .here{font:600 10.5px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--bg0);background:var(--brass);padding:3px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
+  .stepbox p{margin:4px 0;font-size:14.5px;color:var(--soft)}
+  .stepbox ul{margin:4px 0;padding-left:18px;font-size:14px;color:var(--soft)}
+
+  /* held */
+  ol.held{padding-left:20px;margin:8px 0}
+  ol.held li{margin:6px 0;color:var(--soft)}
+  ol.held b{color:var(--ink)}
+  h2.sec{font-size:24px;margin:22px 0 4px}
+
+  /* settings */
+  .banner{background:rgba(201,164,92,.12);border:1px solid rgba(201,164,92,.45);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--ink)}
+  .smallprint{font-size:13.5px;color:var(--soft)}
+  footer{margin-top:30px;font-size:13px;color:var(--dim);text-align:center}
+  footer a{color:var(--brass-hi)}
+
+  /* tabs */
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:rgba(4,18,31,.96);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .tabs button{flex:1;background:none;border:0;color:var(--dim);font:600 12px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:12px 2px;cursor:pointer}
+  .tabs button.on{color:var(--brass-hi)}
+  .view{display:none}
+  .view.on{display:block}
+
+  /* fire button */
+  .fab{position:fixed;right:14px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:8px;background:var(--brass);color:var(--bg0);border:0;border-radius:999px;padding:12px 16px;font:600 13px/1 var(--display);letter-spacing:.06em;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .fab .flame{width:11px;height:15px;background:var(--bg0);border-radius:50%/60% 60% 40% 40%}
+  body.insess .fab{bottom:auto;top:12px;right:60px;padding:10px 13px;font-size:12px}
+
+  /* overlays */
+  .overlay{position:fixed;inset:0;z-index:60;background:rgba(3,12,21,.96);display:none;overflow:auto;padding:20px 16px 40px}
+  .overlay.on{display:block}
+  .ov{max-width:520px;margin:0 auto;text-align:center;padding-top:4vh}
+  .ov.left{text-align:left}
+  .ov .stepname{font:600 13px/1.3 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+  .ov .orb{width:150px;height:150px;margin:28px auto;border-radius:50%;background:radial-gradient(circle,rgba(230,196,131,.95),rgba(95,179,201,.25) 60%,transparent 72%);transition:transform .1s linear}
+  .ov .say{font:500 21px/1.4 var(--display);min-height:62px}
+  .ov .prog{height:4px;background:#0A2134;border-radius:4px;margin:22px 0;overflow:hidden}
+  .ov .prog i{display:block;height:100%;width:0;background:var(--brass)}
+  .ov h2{font-size:26px;margin:6px 0 10px}
+  .menu{display:grid;gap:8px;margin:12px 0;text-align:left}
+  .menu button{background:#0A2134;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left}
+  .menu button b{display:block;font:600 15px/1.3 var(--display)}
+  .menu button span{font-size:13px;color:var(--dim)}
+  .menu button.fav{border-color:rgba(201,164,92,.6)}
+  .bigtime{font:600 72px/1 var(--display);letter-spacing:-.02em;margin:20px 0 6px;font-variant-numeric:tabular-nums}
+
+  /* practice player */
+  .session{position:fixed;inset:0;z-index:45;background:radial-gradient(ellipse 120% 70% at 50% 0%,#0E4462,#04121F 70%);display:none;overflow:auto}
+  .session.on{display:block}
+  .sess-in{max-width:1100px;margin:0 auto;padding:12px 14px 110px}
+  .sess-top{display:flex;align-items:center;gap:10px}
+  .sess-top .lbl{font:600 11.5px/1.3 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+  .sess-x{margin-left:auto;background:none;border:1px solid var(--line);color:var(--soft);width:38px;height:38px;border-radius:50%;font:300 22px/1 var(--display);cursor:pointer;flex:none}
+  .sess-dots{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .sess-dots button{font:600 11px/1 var(--display);letter-spacing:.04em;color:var(--dim);background:#0A2134;border:1px solid var(--line);border-radius:999px;padding:7px 9px;cursor:pointer}
+  .sess-dots button.done{color:var(--foam);border-color:#3F7C8A}
+  .sess-dots button.on{color:var(--bg0);background:var(--brass);border-color:var(--brass)}
+  .sess-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+  .sess-stage{position:relative;background:radial-gradient(circle at 50% 45%,#0F2F48,#061522 80%);border:1px solid var(--line);border-radius:18px;padding:8px}
+  .sess-stage svg{width:100%;height:auto;max-height:34vh;display:block}
+  .breath{position:absolute;top:8px;left:8px;width:84px;text-align:center;pointer-events:none;display:none;background:rgba(4,18,31,.6);border:1px solid var(--line);border-radius:12px;padding:6px 4px 7px}
+  .breath.on{display:block}
+  .sess-stage .breath svg{width:100%;max-height:none}
+  .breath .bw{font:600 11px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+  .breath .bs{font:500 10px/1.2 var(--display);color:var(--dim);margin-top:2px}
+  .sess-step{font:600 11px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  .sess-title{font-size:24px;margin:6px 0 2px}
+  .timer{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+  .timer .el{font:600 50px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .timer .of{font:500 13px/1.2 var(--display);color:var(--dim)}
+  .timer.done .el{color:var(--foam)}
+  .sbar{height:5px;background:#0A2134;border-radius:5px;overflow:hidden;margin:8px 0}
+  .sbar i{display:block;height:100%;width:0;background:var(--brass)}
+  .sess-cue{font:600 15px/1.4 var(--display);color:var(--brass-hi);min-height:42px;margin:6px 0}
+  .ctrl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+  .ctrl button{background:#0A2134;border:1px solid var(--line);border-radius:12px;padding:11px 2px;font:600 12.5px/1 var(--display);color:var(--soft);cursor:pointer}
+  .ctrl button:disabled{opacity:.35}
+  .donebtn{width:100%;padding:17px;font-size:17px;border-radius:16px}
+  .donebtn.ready{background:var(--foam)}
+  .sess-how{margin:6px 0;padding-left:20px}
+  .sess-how li{color:var(--soft);font-size:15px;margin:5px 0}
+  .plabel{font:600 11px/1.3 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--sea);margin-top:12px}
+  .sess-end{display:none;text-align:center;padding:40px 0 20px}
+  .sess-end h2{font-size:28px;margin:6px 0 12px}
+  .session.ended .sess-grid,.session.ended .sess-dots{display:none}
+  .session.ended .sess-end{display:block}
+  .fig-body{fill:#0F2A40;stroke:#2F5E80;stroke-width:1.6;stroke-linejoin:round}
+  .ch-back{fill:none;stroke:var(--sea);stroke-opacity:.55;stroke-width:2.2;stroke-dasharray:3 5}
+  .ch-front{fill:none;stroke:var(--brass);stroke-opacity:.5;stroke-width:2.2;stroke-dasharray:3 5}
+  .pt{fill:#2F5E80}
+  .pt-label{font:500 10.5px/1 var(--display);fill:var(--dim);letter-spacing:.04em}
+
+  .toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:var(--foam);color:var(--bg0);font:600 14px/1.3 var(--display);padding:11px 16px;border-radius:12px;max-width:90vw;display:none;text-align:center}
+  .toast.on{display:block}
+
+  @media (min-width:900px){
+    .wrap{padding-top:24px}
+    .sess-grid{grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+    .sess-stage svg{max-height:70vh}
+    .breath{width:120px;top:12px;left:12px}
+    .sess-title{font-size:32px}
+    .timer .el{font-size:64px}
+  }
+  @media (prefers-reduced-motion: reduce){.ov .orb{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#C9A45C" stroke-width="1.6" stroke-dasharray="2 3.2"/><circle cx="20" cy="5" r="3" fill="#E6C483"/><path d="M20 12 C24 17 24 21 20 26 C16 21 16 17 20 12 Z" fill="none" stroke="#5FB3C9" stroke-width="1.6"/></svg>
+    <div class="wm"><b>Keep the Fire Sacred</b> · Joey<small>90 days · after <a href="https://www.universal-tao.com/" target="_blank" rel="noopener">Mantak Chia</a></small></div>
+  </header>
+
+  <!-- TODAY -->
+  <section class="view on" id="v-today">
+    <div class="card hero" id="hero"></div>
+    <div class="modes" id="modes">
+      <button data-mode="full">Full day</button>
+      <button data-mode="minimum">Short on time</button>
+      <button data-mode="free">Free day</button>
+    </div>
+    <div id="sets"></div>
+    <div id="extras"></div>
+    <div class="card" id="check"></div>
+  </section>
+
+  <!-- PATH -->
+  <section class="view" id="v-path">
+    <h2 class="sec">The <em>path</em></h2>
+    <p class="soft" style="margin:4px 0 8px">Three phases of 30 practiced days. Days count when you practice, not by the calendar, so a missed day costs nothing.</p>
+    <div id="pathList"></div>
+    <div class="card"><div class="kicker">Each week</div><ul id="rhythm" class="smallprint" style="padding-left:18px;margin:8px 0"></ul></div>
+  </section>
+
+  <!-- HELD -->
+  <section class="view" id="v-held">
+    <h2 class="sec">Held, <em>not fixed</em></h2>
+    <p class="soft" style="margin:4px 0 8px">A release, a look, a missed day: none of them is a reset, a failure or a reason to start again. It is information.</p>
+    <div class="card">
+      <div class="kicker">After a release</div>
+      <ol class="held" id="heldSteps"></ol>
+      <button class="btn full" onclick="openRelease()">Log a release</button>
+    </div>
+    <div class="card">
+      <div class="kicker">If a look happens</div>
+      <ol class="held">
+        <li><b>Log it</b> on Today with a No on the screen-free check.</li>
+        <li><b>Note the state before.</b> Tired, lonely, bored, anxious? The door that was already open.</li>
+        <li><b>Practise the next morning as planned.</b> No penance, no extra reps. Same rule as a release.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="kicker">When the fire rises</div>
+      <p class="soft" style="margin:8px 0">Ninety seconds for the moment the urge arrives. It is also the brass button on every screen.</p>
+      <ol class="held">
+        <li><b>Stop.</b> Feet on the floor, tongue to the roof of the mouth.</li>
+        <li><b>Nine cool draws.</b> Up to the sacrum, three seconds in, three out.</li>
+        <li><b>One slow orbit.</b> Up the spine on the inhale, down the front on the exhale.</li>
+        <li><b>Hands on the navel.</b> Three slow breaths. Store it.</li>
+        <li><b>Ask:</b> what do I actually need right now?</li>
+        <li><b>Take it somewhere.</b> One outlet from your menu, with a timer.</li>
+      </ol>
+      <button class="btn sea full" onclick="openUrge()">Begin the ninety seconds</button>
+    </div>
+    <div class="card" id="releaseHistory"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="v-settings">
+    <h2 class="sec">Settings</h2>
+    <div class="banner">Your data stays on this device only, in this browser. It is lost if the browser's storage is cleared, so export it once a week.</div>
+    <div class="card">
+      <div class="field"><label for="sStart">Start date</label><input type="date" id="sStart"></div>
+      <div class="field"><label for="sDays">Days since your last release, as of today</label><input type="number" id="sDays" min="0" inputmode="numeric" placeholder="for example 77"></div>
+      <div class="field"><label for="sInt">Release interval in days (optional, off when empty)</label><input type="number" id="sInt" min="1" inputmode="numeric" placeholder="off"></div>
+      <div class="field"><label for="sChosen">Chosen release date (optional)</label><input type="date" id="sChosen"><div class="smallprint" style="margin-top:4px">Only for a release with a partner or one you decide to make. A quiet countdown on Today, never a reminder.</div></div>
+      <div class="row" style="margin-top:12px"><button class="btn" onclick="saveSettings()">Save</button><button class="btn ghost small" onclick="$('sChosen').value='';saveSettings()">Clear the chosen date</button></div>
+    </div>
+    <div class="card">
+      <div class="kicker">Your transmute menu</div>
+      <p class="smallprint">Pick one to three favourites. They show first after the ninety seconds.</p>
+      <div class="chips" id="favChips"></div>
+      <div class="field"><label for="sParked">Parked ideas (one per line, no reminders)</label><textarea id="sParked"></textarea></div>
+      <button class="btn small" onclick="saveMenu()">Save the menu</button>
+    </div>
+    <div class="card">
+      <div class="kicker">Your data</div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn small" onclick="exportJSON()">Export JSON</button>
+        <button class="btn small" onclick="exportCSV()">Export CSV</button>
+        <button class="btn ghost small" onclick="$('importFile').click()">Import JSON</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <button class="btn ghost small" onclick="resetAll()">Reset everything</button>
+      </div>
+    </div>
+    <div class="card smallprint" id="safetyText"></div>
+  </section>
+
+  <footer>
+    The practices belong to <a href="https://www.universal-tao.com/" target="_blank" rel="noopener">Mantak Chia and the Universal Healing Tao</a>.<br>
+    Shared by Christopher Hager, built on his <i>Keep the Fire Sacred</i>. Version 1.
+  </footer>
+</div>
+
+<nav class="tabs">
+  <button data-tab="today" class="on">Today</button>
+  <button data-tab="path">Path</button>
+  <button data-tab="held">Held</button>
+  <button data-tab="settings">Settings</button>
+</nav>
+
+<button class="fab" id="fab" onclick="openUrge()" aria-label="Fire's up: the ninety-second practice"><span class="flame"></span>Fire's up</button>
+
+<!-- the practice player -->
+<div class="session" id="sess" role="dialog" aria-label="Practice player">
+  <div class="sess-in">
+    <div class="sess-top"><div class="lbl" id="sessLbl"></div><button class="sess-x" onclick="closeSet()" aria-label="Close">×</button></div>
+    <div class="sess-dots" id="sessDots"></div>
+    <div class="sess-grid">
+      <div class="sess-stage" id="sessStage"></div>
+      <div>
+        <div class="sess-step" id="sessStep"></div>
+        <h2 class="sess-title" id="sessTitle"></h2>
+        <div id="sessStop"></div>
+        <div class="timer" id="sessTimer"><span class="el" id="sessEl">0:00</span><span class="of" id="sessOf"></span></div>
+        <div class="sbar"><i id="sessBar"></i></div>
+        <div class="sess-cue" id="sessCue" aria-live="polite"></div>
+        <div class="ctrl">
+          <button id="sessBack" onclick="stepTo(P.i-1)">◂ Back</button>
+          <button id="sessPause" onclick="togglePause()">Pause</button>
+          <button onclick="repeatStep()">Repeat</button>
+          <button onclick="skipStep()">Skip ▸</button>
+        </div>
+        <button class="btn donebtn" id="sessDone" onclick="doneStep()">Done ✓</button>
+        <div id="sessExtra"></div>
+        <div class="plabel" id="sessLabel"></div>
+        <ol class="sess-how" id="sessHow"></ol>
+        <div class="row" style="margin-top:8px"><button class="btn ghost small" id="sessSound" onclick="toggleBell()">Chime on</button></div>
+      </div>
+    </div>
+    <div class="sess-end" id="sessEnd">
+      <div class="kicker" id="endKicker">Set complete</div>
+      <h2 id="endTitle"></h2>
+      <p class="soft" id="endNote"></p>
+      <div class="row" style="justify-content:center;margin-top:14px" id="endBtns"></div>
+    </div>
+  </div>
+</div>
+
+<!-- fire rises: ninety seconds, then the menu -->
+<div class="overlay" id="urge" role="dialog" aria-label="Ninety-second practice">
+  <div class="ov" id="urgeRun">
+    <div class="stepname" id="uStep">Stop</div>
+    <div class="orb" id="uOrb"></div>
+    <div class="say" id="uSay"></div>
+    <div class="prog"><i id="uProg"></i></div>
+    <div class="row" style="justify-content:center"><button class="btn ghost small" onclick="urgeToMenu()">Skip to the menu</button><button class="btn ghost small" onclick="closeUrge()">Close</button></div>
+  </div>
+  <div class="ov left" id="urgeMenu" style="display:none">
+    <div class="stepname">Held</div>
+    <h2>Take it <em>somewhere</em></h2>
+    <p class="soft" style="margin:0">Pick one. A timer runs; when it ends, you are done.</p>
+    <div class="menu" id="menuList"></div>
+    <p class="smallprint" id="menuSafety"></p>
+    <div class="row"><button class="btn ghost small" onclick="closeUrge()">Close</button></div>
+  </div>
+</div>
+
+<!-- a plain timer -->
+<div class="overlay" id="timerOv" role="dialog" aria-label="Timer">
+  <div class="ov">
+    <div class="stepname" id="tKick">Timer</div>
+    <h2 id="tTitle"></h2>
+    <p class="soft" id="tHow"></p>
+    <div class="bigtime" id="tTime">0:00</div>
+    <div class="prog"><i id="tProg"></i></div>
+    <div class="row" style="justify-content:center"><button class="btn ghost" id="tPause" onclick="timerPause()">Pause</button><button class="btn" onclick="timerDone()">Done</button></div>
+  </div>
+</div>
+
+<!-- release log -->
+<div class="overlay" id="relOv" role="dialog" aria-label="Log a release">
+  <div class="ov left" id="relForm">
+    <div class="stepname">Release log</div>
+    <h2>Information, <em>not failure</em></h2>
+    <div class="field"><label for="rWhen">When</label><input type="datetime-local" id="rWhen"></div>
+    <div class="field"><label>Context</label><div class="chips" id="rCtx"></div></div>
+    <div class="field"><label>State before</label><div class="chips" id="rState"></div></div>
+    <div class="field"><label for="rNote">What I notice now (optional)</label><input type="text" id="rNote" maxlength="140"></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="rSave" onclick="saveRelease()" disabled>Log it</button><button class="btn ghost" onclick="closeRelease()">Cancel</button></div>
+  </div>
+  <div class="ov left" id="relDone" style="display:none">
+    <div class="stepname">Logged</div>
+    <h2>Held, <em>not fixed</em></h2>
+    <p class="soft" id="relSummary"></p>
+    <ol class="held" id="relSteps"></ol>
+    <button class="btn" onclick="closeRelease()">Back to Today</button>
+  </div>
+</div>
+
+<!-- first run -->
+<div class="overlay" id="firstRun" role="dialog" aria-label="Before Day 1">
+  <div class="ov left">
+    <div class="stepname">Before Day 1</div>
+    <h2>Keep the Fire <em>Sacred</em></h2>
+    <div class="smallprint" id="firstText"></div>
+    <div class="field"><label for="fStart">Start date</label><input type="date" id="fStart"></div>
+    <div class="field"><label for="fDays">Days since your last release (optional)</label><input type="number" id="fDays" min="0" inputmode="numeric" placeholder="for example 77"></div>
+    <button class="btn full" style="margin-top:14px" onclick="finishFirstRun()">Begin</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="./data/plan.js"></script>
+<script src="./data/practices.js"></script>
+<script src="./data/tracker-schema.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
